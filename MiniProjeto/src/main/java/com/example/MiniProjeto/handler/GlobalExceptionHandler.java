@@ -33,12 +33,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    @ResponseStatus(HttpStatus.CONFLICT) // Retorna o status 409 (Conflito)
+    @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> tratarEmailDuplicado(DataIntegrityViolationException ex) {
         Map<String, String> erro = new HashMap<>();
 
-        // Como o unique=true pode ser em outros campos,
-        // verificamos se o erro contém a palavra 'email'
         if (ex.getMessage() != null && ex.getMessage().contains("email")) {
             erro.put("erro", "Este e-mail já está cadastrado no sistema.");
         } else {

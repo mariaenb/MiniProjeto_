@@ -2,8 +2,10 @@ package com.example.MiniProjeto.controller;
 
 
 import com.example.MiniProjeto.model.Funcionario;
+import com.example.MiniProjeto.repository.FuncionarioRepository;
 import com.example.MiniProjeto.service.FuncionarioService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,7 +26,7 @@ public class FuncionarioController {
     }
 
     @PostMapping
-
+    @ResponseStatus(HttpStatus.CREATED)
     public Funcionario criar(@RequestBody @Valid Funcionario funcionario){
         return service.salvar(funcionario);
 
@@ -34,7 +36,6 @@ public class FuncionarioController {
 
     public Funcionario buscar(@PathVariable Long id){
         return service.buscar(id);
-
     }
 
     @PutMapping("/{id}")
@@ -45,6 +46,7 @@ public class FuncionarioController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletar(@PathVariable Long id){
         service.deletar(id);
     }
